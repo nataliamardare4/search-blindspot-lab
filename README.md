@@ -1,25 +1,29 @@
 # Search Blindspot Lab
 
-Methodological repository to audit search trend shifts at a **global** scale across public sources while explicitly accounting for **blind spots** (private AI prompts, zero-click responses, platform moderation, and non-comparable scales).
+Audit and regime-comparison toolkit for time-series search demand data with explicit privacy and integrity guardrails. Rather than training predictive models or imputing missing values, the repository separates perimeters, pseudonymizes series identifiers, and surfaces coverage gaps.
 
-> **Scope & Ethics Note:** This project does **not** publish coded terms, slang lists, or trigger keywords, and does **not** fabricate query volumes for AI assistants, TikTok, or YouTube.
+## Key Guardrails
+- **HMAC-SHA256 Pseudonymization:** Series names are mapped to opaque IDs (`s_*`) using `BLINDSPOT_HMAC_SECRET` before tracking interim exports in Git.
+- **No Cross-Source Raw Sums:** `assert_separate_perimeters` and `compare_regimes_side_by_side` block summing `value_raw` across distinct `source_id` or `geo_code` perimeters.
+- **Explicit Coverage States:** Missing or non-public context (such as `ai_visibility_proxy`) is represented with `coverage_status="unavailable_by_design"` and `NaN` values instead of synthetic estimates.
 
-## Core Questions
-- Is a decline in relative search indices specific to a topic or part of broader visibility and click-out shifts?
-- Where are **coverage gaps** (`unavailable_by_design`, `censored_low_vol`, `missing_period`) concentrated across regions and platforms?
-- Which comparisons are statistically defensible (within-source normalization, rank correlation, changepoint audits) and which are invalid (cross-source raw sums)?
+## Repository Structure
+- `src/ingest.py` & `src/normalize.py`: Ingestion and rolling regime classification.
+- `src/audit_stats.py`: Audit statistics and coverage checks.
+- `src/compare.py`: Side-by-side regime alignment and divergence summaries.
+- `src/report.py`: Generates `reports/regime_comparison.md` and `reports/regime_divergence_summary.csv`.
+- `src/context_adapter.py`: Explicit adapter for non-Trends context rows.
+- `notebooks/01_global_blindspot_audit.ipynb`: End-to-end audit walkthrough and 3-line verdict.
+- `tests/`: Unit tests covering ingestion, normalization, comparison guards, reporting, and context adapters.
 
-## Planned Structure
-- `config/taxonomy.yml` — Abstract category IDs only (no sensitive term lists).
-- `data/registry/sources.csv` — Source metadata, access type, geo scope, and known bias.
-- `data/raw/` — Dated exports and reference snapshots (no aggressive scraping).
-- `data/interim/` — Normalized long-format tables with explicit coverage flags.
-- `src/normalize.py` — Per-group normalization and guardrails against cross-source raw aggregation.
-- `src/audit_stats.py` — Missingness matrices, rolling/regime checks, and cautious rank/lag audits.
-- `tests/test_normalize.py` — Automated checks for schema, missingness, and anti-sum rules.
-- `notebooks/01_global_blindspot_audit.ipynb` — Exploratory audit and hypothesis ledger.
-- `docs/METHODOLOGY.md` — Governance rules, limitations, and causality verdict template.
+## Observed Baseline (2021-12-01 to 2026-12-01)
+- Perimeters: `gtrends_global` (`GLOBAL`) and `gtrends_secondary` (`IT`), 183 observed rows each across 3 pseudonymized series (`s_1ba4038d31c5`, `s_a1ff414c7377`, `s_e5b1fd50e7b1`).
+- Divergence rates: `0.0164` (1/61), `0.0000` (0/61), and `0.2295` (14/61).
 
-## Non-Comparability Rules
-- **No raw cross-source sums:** `value_raw` from different platforms/scales cannot be added together.
-- **No proxy-as-fact:** public video metadata, visibility reports, and institutional snapshots remain distinct from search indices.
+## Artifacts & Portfolio
+- Regime Comparison Report: [reports/regime_comparison.md](reports/regime_comparison.md)
+- Divergence Summary CSV: [reports/regime_divergence_summary.csv](reports/regime_divergence_summary.csv)
+- End-to-End Audit Notebook: [notebooks/01_global_blindspot_audit.ipynb](notebooks/01_global_blindspot_audit.ipynb)
+- Portfolio Showcase: [nataliamardare4.github.io](https://nataliamardare4.github.io/)
+
+## Quickstart
