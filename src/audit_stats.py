@@ -73,7 +73,11 @@ def compute_pairwise_rank_corr(
         for s2 in sources[i + 1 :]:
             pair = piv[[s1, s2]].dropna()
             n_obs = len(pair)
-            rho = pair[s1].corr(pair[s2], method="spearman") if n_obs >= 2 else float("nan")
+            rho = (
+                pair[s1].rank().corr(pair[s2].rank(), method="pearson")
+                if n_obs >= 2
+                else float("nan")
+            )
             rows.append(
                 {
                     "geo_code": geo_code,
