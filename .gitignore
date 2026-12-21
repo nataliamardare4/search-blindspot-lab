@@ -14,3 +14,9 @@ __pycache__/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Local raw exports, secrets, and private term mappings
+data/raw/
+.env
+data/*_map*.csv
+data/*_secret*
