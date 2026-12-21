@@ -1,0 +1,5 @@
+date,geo_code,source_id,category_id,metric_name,value_raw,coverage_status
+2025-01-31,GLOBAL,gtrends_global,search_demand_shift,relative_interest:series_anon,72.0,observed
+2025-02-28,GLOBAL,gtrends_global,search_demand_shift,relative_interest:series_anon,64.0,observed
+2025-03-31,GLOBAL,gtrends_global,search_demand_shift,relative_interest:series_anon,,censored_low_vol
+2025-04-30,GLOBAL,gtrends_global,search_demand_shift,relative_interest:series_anon,,missing_period
