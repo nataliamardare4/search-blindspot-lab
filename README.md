@@ -1,6 +1,18 @@
 # Search Blindspot Lab
 
+`python` `pandas` `pytest` `hmac-sha256` `data-quality` `time-series`
+
 Audit and regime-comparison toolkit for time-series search demand data with explicit privacy and integrity guardrails. Rather than training predictive models or imputing missing values, the repository separates perimeters, pseudonymizes series identifiers, and surfaces coverage gaps.
+
+## Core Questions
+- Is a decline in relative search indices specific to a topic or part of broader visibility and click-out shifts?
+- Where are **coverage gaps** (`unavailable_by_design`, `censored_low_vol`, `missing_period`) concentrated across regions and platforms?
+- Which comparisons are statistically defensible (within-source normalization, rank correlation, changepoint audits) and which are invalid (cross-source raw sums)?
+
+## Why, How & Where It Applies
+- **Why:** Relative search indices, zero-click responses, AI Overviews, and partial platform samples often look like demand drops when compared across mismatched perimeters.
+- **How:** Register source limits and blind spots (`data/registry/sources.csv`), pseudonymize series IDs (`s_*`), classify rolling regimes within each perimeter, and audit divergences (`reports/regime_comparison.md`).
+- **Where:** Data governance and privacy engineering, SEO/brand intelligence, hospitality & revenue operations, public research/policy audits, and AI visibility monitoring.
 
 ## Key Guardrails
 - **HMAC-SHA256 Pseudonymization:** Series names are mapped to opaque IDs (`s_*`) using `BLINDSPOT_HMAC_SECRET` before tracking interim exports in Git.
@@ -27,3 +39,5 @@ Audit and regime-comparison toolkit for time-series search demand data with expl
 - Portfolio Showcase: [nataliamardare4.github.io](https://nataliamardare4.github.io/)
 
 ## Quickstart
+```powershell
+python -m pytest -v
