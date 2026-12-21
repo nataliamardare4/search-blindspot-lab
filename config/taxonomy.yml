@@ -1,0 +1,11 @@
+version: 1
+scope: global
+categories:
+  - id: clinical_terms
+    description: Abstract clinical search concepts (no raw trigger terms)
+  - id: body_metrics
+    description: Abstract weight/BMI/calorie calculation concepts
+  - id: coded_cues_abstract
+    description: Abstract note on coded/ambiguous cues (no lists published)
+  - id: help_resources
+    description: Support lines and institutional care references

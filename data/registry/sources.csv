@@ -1,0 +1,6 @@
+source_id,platform,geo_scope,time_granularity,scale_type,can_measure_query_volume,main_blind_spot
+gtrends_global,google,GLOBAL,monthly,relative_0_100,partial,"Zero-click, AI Overviews, no age filter"
+yt_public_meta,youtube,GLOBAL,snapshot,metadata_sample,no,"Optional tags, recommendation bias"
+tt_public_signals,tiktok,GLOBAL,snapshot,study_or_trend,no,"Moderation, shadow-filtering, no query volume"
+ai_visibility_proxy,llm_ai,GLOBAL,monthly,citation_or_study,no,"Private user prompts are inaccessible"
+who_inst_context,institutions,GLOBAL,annual,institutional_report,no,"Service/burden context, not search series"
